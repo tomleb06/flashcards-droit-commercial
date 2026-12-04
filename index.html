@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards — Droit commercial (E4)</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#171e2e; --panel2:#1e2740; --line:#2a3654;
+    --txt:#e8ecf6; --muted:#93a0bd; --gold:#e0b155; --gold2:#c8963e;
+    --green:#3fbf7f; --orange:#e8973f; --red:#e05c5c; --blue:#5b8def;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+  header{text-align:center;padding:26px 0 10px}
+  header h1{font-size:1.55rem;letter-spacing:.5px}
+  header h1 span{color:var(--gold)}
+  header p{color:var(--muted);margin-top:6px;font-size:.92rem}
+  .globalbar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0 22px}
+  .globalbar .row{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:8px}
+  .globalbar .pct{color:var(--gold);font-weight:700}
+  .bar{height:10px;background:#0c111c;border-radius:6px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:6px;transition:width .4s}
+  .themes{display:grid;gap:12px}
+  .theme{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:.15s;display:flex;gap:14px;align-items:center}
+  .theme:hover{border-color:var(--gold2);transform:translateY(-1px)}
+  .theme .num{min-width:44px;height:44px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);font-size:1.05rem}
+  .theme .info{flex:1}
+  .theme .info h3{font-size:1rem;margin-bottom:4px}
+  .theme .info .sub{color:var(--muted);font-size:.8rem}
+  .theme .stat{text-align:right;min-width:120px}
+  .theme .stat b{color:var(--green);font-size:.95rem}
+  .theme .stat .d{color:var(--muted);font-size:.75rem;display:block;margin-top:2px}
+  .mini{height:6px;background:#0c111c;border-radius:4px;overflow:hidden;margin-top:6px}
+  .mini>i{display:block;height:100%;background:var(--green);border-radius:4px}
+  .actions{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:600;transition:.15s}
+  .btn{background:var(--gold2);color:#161006;padding:12px 20px;font-size:.95rem}
+  .btn:hover{background:var(--gold)}
+  .btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--gold2)}
+  .btn.small{padding:8px 14px;font-size:.85rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .card .top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+  .card .top .badge{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-weight:600}
+  .card .top .badge.date{color:var(--gold)}
+  .card .body{padding:26px 26px 30px;min-height:220px}
+  .q-label{color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;font-weight:700}
+  .recto{font-size:1.18rem;line-height:1.55;font-weight:500}
+  .dos{font-size:.98rem;line-height:1.65}
+  .dos h4{color:var(--gold);margin:16px 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+  .dos h4:first-child{margin-top:0}
+  .dos ul{margin:6px 0 6px 18px}
+  .dos li{margin:4px 0}
+  .dos .art{display:inline-block;background:#20304f;border:1px solid #35507e;color:#a8c4f0;border-radius:6px;padding:1px 8px;font-size:.85rem;font-weight:600;margin:2px 2px}
+  .dos .arr{background:#241f14;border:1px solid #5a4a26;border-left:3px solid var(--gold);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem}
+  .dos .arr b{color:var(--gold)}
+  .dos .warn{background:#2a1a1a;border:1px solid #6e3232;border-left:3px solid var(--red);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
+  .kbd{color:var(--muted);font-size:.75rem}
+  kbd{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:.72rem}
+  .grades{display:flex;gap:8px;flex-wrap:wrap}
+  .grade{padding:10px 14px;border-radius:9px;font-size:.85rem;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--txt)}
+  .g0:hover{border-color:var(--red);color:var(--red)}
+  .g1:hover{border-color:var(--orange);color:var(--orange)}
+  .g2:hover{border-color:var(--blue);color:var(--blue)}
+  .g3{background:var(--green);color:#07130c;border-color:var(--green)}
+  .g3:hover{filter:brightness(1.1)}
+  .banner{background:#1b2a1e;border:1px solid #2f5c3a;color:#9fdcb4;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:.9rem}
+  .banner.gold{background:#2b2416;border-color:#6e5626;color:var(--gold)}
+  .done-big{text-align:center;padding:50px 20px}
+  .done-big .emoji{font-size:3.2rem}
+  .done-big h2{margin:14px 0 8px}
+  .done-big p{color:var(--muted)}
+  .modal-bg{position:fixed;inset:0;background:rgba(5,8,14,.75);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:560px;width:100%;padding:24px;max-height:85vh;overflow:auto}
+  .modal h3{color:var(--gold);margin-bottom:12px}
+  .modal p,.modal li{font-size:.92rem;line-height:1.6;color:var(--txt)}
+  .modal ul{margin:8px 0 8px 20px}
+  .modal .close{margin-top:16px;width:100%;padding:11px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold2);color:var(--txt);padding:10px 20px;border-radius:10px;font-size:.85rem;z-index:60;opacity:0;transition:.3s;pointer-events:none}
+  .toast.show{opacity:1}
+  .hidden{display:none!important}
+  @media(max-width:640px){.card .body{padding:18px}.recto{font-size:1.05rem}.grades{width:100%}.grade{flex:1;text-align:center;padding:10px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home">
+    <header>
+      <h1>⚖️ Flashcards — <span>Droit commercial</span></h1>
+      <p>72 notions (règle de droit + article) · 31 dates d'arrêts — d'après tes 8 fiches</p>
+    </header>
+    <div class="globalbar">
+      <div class="row"><span>Progression globale</span><span class="pct" id="globalPct">0 %</span></div>
+      <div class="bar"><i id="globalBar" style="width:0%"></i></div>
+    </div>
+    <div class="themes" id="themeList"></div>
+    <div class="actions">
+      <button class="btn" onclick="startAll()">▶️ Réviser tout le cours</button>
+      <button class="btn ghost" onclick="showModal('help')">❓ Mode d'emploi</button>
+      <button class="btn ghost" onclick="resetProgress()">🗑️ Réinitialiser</button>
+    </div>
+  </div>
+
+  <div id="session" class="hidden">
+    <div id="sessionBanner"></div>
+    <div class="card" id="flashcard">
+      <div class="top">
+        <span class="badge" id="cardBadge"></span>
+        <span id="cardCount"></span>
+      </div>
+      <div class="body" id="cardBody"></div>
+      <div class="foot" id="cardFoot"></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost small" onclick="goHome()">← Retour à l'accueil</button>
+    </div>
+  </div>
+
+  <div id="themeDone" class="hidden">
+    <div class="card"><div class="body done-big" id="themeDoneBody"></div></div>
+    <div class="actions"><button class="btn" onclick="goHome()">← Accueil</button></div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="modalBg" onclick="if(event.target===this)hideModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const THEMES = [
+  {id:1,  title:"Les actes de commerce", sub:"Identification : nature, forme, accessoire"},
+  {id:2,  title:"Les actes de commerce : régime", sub:"Preuve, acte mixte, compétence, prescription, solidarité"},
+  {id:3,  title:"Les commerçants", sub:"Qualité de commerçant, incompatibilités, conjoint"},
+  {id:4,  title:"Les sociétés commerciales", sub:"Commercialité par la forme ou par l'objet"},
+  {id:5,  title:"Le fonds de commerce : notion et exploitation", sub:"Clientèle, éléments, location-gérance, gérance-mandat"},
+  {id:6,  title:"La transmission du fonds de commerce", sub:"Modes de transmission, cession, nantissement"},
+  {id:7,  title:"Le bail commercial : domaine et conditions", sub:"Statut, extensions, bail dérogatoire, occupation précaire"},
+  {id:8,  title:"Le bail commercial : durée, loyer et cession", sub:"9 ans, renouvellement, éviction, loyer, préférence"}
+];
+
+const CARDS = [
+{id:"T1-1",theme:1,type:"regle",
+ recto:"Pourquoi un acte peut-il être qualifié de <b>commercial</b> ? Cite et définis les <b>3 catégories</b> d'actes de commerce, avec un exemple pour chacune.",
+ dos:`<h4>Les 3 catégories</h4><ul>
+<li><b>1. Acte de commerce par nature</b> : commercial en raison de son <b>objet</b> ou de l'activité exercée. <i>Ex. : acheter des marchandises pour les revendre.</i></li>
+<li><b>2. Acte de commerce par la forme</b> : commercial en raison de sa <b>forme</b>, indépendamment de la qualité de son auteur. <i>Ex. : la lettre de change.</i></li>
+<li><b>3. Acte de commerce par accessoire</b> : acte initialement <b>civil</b> qui devient commercial parce qu'il est accompli <b>pour les besoins d'une activité commerciale</b>. <i>Ex. : achat d'un équipement indispensable à l'exploitation d'un commerce.</i></li></ul>
+<h4>Articles</h4><span class="art">L. 110-1 C. com.</span> énumère les actes par nature et certains par la forme · <span class="art">L. 110-2 C. com.</span> actes de commerce maritimes.`},
+
+{id:"T1-2",theme:1,type:"regle",
+ recto:"Quels sont les <b>4 articles de base</b> à connaître pour la commercialité (actes, commerçant, sociétés) ?",
+ dos:`<h4>À retenir</h4><ul>
+<li><span class="art">L. 110-1 C. com.</span> énumère les actes de commerce <b>par nature</b> et certains actes <b>par la forme</b>.</li>
+<li><span class="art">L. 110-2 C. com.</span> énumère les actes de commerce <b>maritimes</b>.</li>
+<li><span class="art">L. 121-1 C. com.</span> <b>définition du commerçant</b>.</li>
+<li><span class="art">L. 210-1 C. com.</span> <b>commercialité des sociétés</b> selon leur forme ou leur objet.</li></ul>`},
+
+{id:"T1-3",theme:1,type:"regle",
+ recto:"<b>Cas pratique :</b> une personne achète des biens meubles. Quand cet achat est-il un <b>acte de commerce</b> (L. 110-1, 1°) ? À quel moment apprécie-t-on l'intention de revendre ? La revente doit-elle être effective ?",
+ dos:`<h4>Règle (majeure)</h4>Selon <span class="art">L. 110-1, 1° C. com.</span>, constitue un acte de commerce <b>l'achat de biens meubles effectué dans l'intention de les revendre</b>, soit en nature, soit après les avoir <b>travaillés et mis en œuvre</b>.
+<h4>Enquête (cas pratique)</h4><ul>
+<li>Le bien acheté est-il <b>meuble</b> ?</li>
+<li><b>Intention de revendre</b> ? Recherche de bénéfice ?</li>
+<li>Revente sur le bien acheté, éventuellement après transformation ?</li></ul>
+<h4>Points clés</h4><div class="warn">💡 L'intention spéculative s'apprécie <b>au moment de l'achat</b>. La revente effective n'est <b>pas indispensable</b>. L'achat destiné à une utilisation personnelle n'est <b>pas</b> un acte de commerce.</div>`},
+
+{id:"T1-4",theme:1,type:"regle",
+ recto:"<b>Cas pratique :</b> une société achète un terrain pour y édifier des bâtiments et les vendre en bloc ou par locaux. S'agit-il d'un <b>achat d'immeuble pour revendre</b> (L. 110-1, 2°) ?",
+ dos:`<h4>Règle</h4><span class="art">L. 110-1, 2° C. com.</span> qualifie d'acte de commerce <b>l'achat d'immeubles en vue de leur revente</b>.
+<h4>Exception : promotion immobilière</h4>La qualification est <b>écartée</b> lorsque l'acquéreur agit en vue d'<b>édifier un ou plusieurs bâtiments pour les vendre en bloc ou par locaux</b> → opération de <b>promotion immobilière</b> (pas un achat pour revendre au sens du texte).
+<div class="arr"><b>⚖️ Cass. com., 10 janvier 2018</b> — la promotion immobilière échappe à la qualification d'achat d'immeuble pour revendre.</div>`},
+
+{id:"T1-5",theme:1,type:"regle",
+ recto:"Dans quelles conditions la <b>location de meubles</b> est-elle un acte de commerce (L. 110-1, 4°) ?",
+ dos:`<h4>Règle</h4><span class="art">L. 110-1, 4° C. com.</span> : <b>entreprise de location de meubles</b>.
+<h4>Enquête</h4><ul>
+<li>Le bien loué est-il <b>mobilier</b> ?</li>
+<li>Location dans le cadre d'une <b>entreprise</b> ?</li>
+<li>Activité <b>organisée</b> (et non simple opération isolée) ?</li></ul>
+<p><i>Ex. : location de véhicules, de matériel, de mobilier.</i></p>`},
+
+{id:"T1-6",theme:1,type:"regle",
+ recto:"Quelles sont les activités visées par <b>L. 110-1, 6°</b> (fournitures, agences, encans, spectacles) et quels indices rechercher ?",
+ dos:`<h4>Règle</h4><span class="art">L. 110-1, 6° C. com.</span> : entreprises de <b>fournitures</b>, d'<b>agence</b>, <b>bureaux d'affaires</b>, établissements de <b>ventes à l'encan</b>, de <b>spectacles publics</b>.
+<h4>Enquête</h4><ul>
+<li>Activité exercée <b>régulièrement</b> ?</li>
+<li>Fourniture de <b>fluides</b> ? (ex. : entreprise de fourniture d'énergie)</li>
+<li>Activité <b>organisée et tournée vers la clientèle</b> ?</li></ul>
+<div class="warn">⚠️ Distinguer l'exploitation de salles de ventes publiques et les actes accomplis par les vendeurs.</div>`},
+
+{id:"T1-7",theme:1,type:"regle",
+ recto:"Un professionnel <b>fabrique lui-même</b> ses produits : peut-on le qualifier par « achat pour revendre » ? Quelle qualification chercher ? Cite aussi les activités des 5°, 7°, 8° et 9° de L. 110-1.",
+ dos:`<h4>Réflexe</h4><div class="warn">⚠️ Celui qui fabrique lui-même ses produits n'effectue <b>pas nécessairement un achat pour revendre</b> → rechercher une activité de <b>manufacture</b>.</div>
+<h4>Les autres numéros de L. 110-1</h4><ul>
+<li><b>5°</b> : entreprises de <b>manufacture</b>, de <b>commission</b>, de <b>transport par terre ou par eau</b> (activités industrielles et de services).</li>
+<li><b>7°</b> : opérations de <b>change, banque, courtage</b>, émission et gestion de <b>monnaie électronique</b> et <b>services de paiement</b>.</li>
+<li><b>8°</b> : opérations de <b>banques publiques</b>.</li>
+<li><b>9°</b> : <b>obligations entre négociants, marchands et banquiers</b>.</li></ul>`},
+
+{id:"T1-8",theme:1,type:"regle",
+ recto:"Quand une personne est-elle un <b>intermédiaire</b> au sens de L. 110-1, 3° ? Donne des exemples (agent immobilier, commissionnaire, courtier).",
+ dos:`<h4>Règle (majeure)</h4><span class="art">L. 110-1, 3° C. com.</span> : sont des actes de commerce les opérations d'<b>intermédiaire pour l'achat, la souscription ou la vente</b> d'immeubles, de fonds de commerce, d'actions ou parts de sociétés immobilières.
+<h4>Enquête</h4><ul>
+<li>La personne intervient-elle <b>entre deux parties</b> ?</li>
+<li>Intervient-elle pour l'<b>achat, la souscription ou la vente</b> ?</li>
+<li>L'opération porte-t-elle sur un <b>immeuble, un fonds de commerce ou des titres de sociétés immobilières</b> ?</li></ul>
+<h4>Exemples</h4><ul>
+<li><b>Agent immobilier</b>, agent d'affaires.</li>
+<li><b>Commissionnaire</b> : agit en son nom et pour le compte d'autrui.</li>
+<li><b>Courtier</b> : met en relation deux personnes.</li></ul>`},
+
+{id:"T1-9",theme:1,type:"regle",
+ recto:"<b>Cas pratique :</b> un particulier installe des <b>panneaux photovoltaïques</b> et revend l'électricité. Acte de commerce ? Quels indices examiner et quelle jurisprudence appliquer ?",
+ dos:`<h4>Règle (majeure)</h4>Les entreprises de fournitures sont des actes de commerce par nature (<span class="art">L. 110-1, 6° C. com.</span>). La <b>production d'électricité photovoltaïque destinée principalement à la revente</b> peut présenter un caractère commercial. Mais la <b>seule revente d'un surplus</b> ne suffit pas nécessairement.
+<h4>Indices à examiner</h4><ul>
+<li>Puissance de l'installation ; besoins personnels du foyer.</li>
+<li>Quantité revendue : place de la revente dans l'opération ; bénéfice ou simple compensation ?</li>
+<li>Destination initiale : autoconsommation ou revente ?</li>
+<li>Inscription au registre des métiers (indice artisan) ?</li></ul>
+<div class="arr"><b>⚖️ Cass. civ. 1re, 25 février 2016</b> — la seule existence d'une revente d'électricité ne suffit pas ; il faut examiner la <b>finalité de l'installation</b>.</div>
+<div class="arr"><b>⚖️ Cass. civ. 1re, 9 janvier 2019</b> — la finalité suppose de prendre en compte l'<b>énergie consommée et revendue</b>, l'<b>utilisation des revenus</b> et la <b>destination de l'installation</b>.</div>
+<div class="arr"><b>⚖️ Cass. com., 23 novembre 2022</b> — la production <b>principalement destinée à la revente</b> peut caractériser une activité commerciale, notamment lorsque la production <b>dépasse largement les besoins domestiques</b>.</div>
+<div class="warn">⚠️ Deux qualifications distinctes : la revente d'électricité peut être un <b>acte de commerce</b>, mais il faut encore l'exercice <b>habituel d'actes de commerce à titre de profession</b> pour établir la qualité de <b>commerçant</b>.</div>`},
+
+{id:"T1-10",theme:1,type:"regle",
+ recto:"<b>Cas pratique :</b> un agriculteur vend les produits de son élevage et achète des aliments pour nourrir ses animaux. Actes de commerce ? Quand une activité agricole perd-elle son caractère civil ?",
+ dos:`<h4>Règle</h4>L'activité agricole est <b>civile en principe</b> : <span class="art">L. 311-1 Code rural</span> (définie par le <b>cycle biologique</b> végétal ou animal et son caractère civil).
+<ul><li>Vente des produits de son élevage → activité agricole, civile en principe.</li>
+<li>Achat d'aliments pour <b>nourrir ses animaux</b> → pas d'achat pour revendre.</li></ul>
+<div class="arr"><b>⚖️ Cass. com., 11 avril 1995</b> — l'achat d'aliments pour nourrir les animaux n'est pas un achat pour revendre lorsque l'activité principale est la <b>production agricole</b>.</div>
+<div class="arr"><b>⚖️ Cass. com., 13 juillet 2010</b> — une activité agricole <b>perd son caractère civil</b> lorsque le lien avec le cycle biologique devient <b>accessoire</b> par rapport aux prestations commerciales fournies.</div>
+<h4>Autres qualifications civiles</h4><ul><li>Promotion immobilière = exception à l'achat d'immeuble pour revendre.</li><li>Profession libérale : civile en principe.</li><li>Revente d'électricité : à apprécier selon la finalité.</li></ul>`},
+
+{id:"T1-11",theme:1,type:"regle",
+ recto:"Quels actes sont commerciaux <b>par la forme</b>, même si leur auteur n'est pas commerçant ? Sur quels articles ?",
+ dos:`<h4>Règle</h4><span class="art">L. 110-1, 10° et 11° C. com.</span> — l'acte est commercial en raison de sa <b>forme</b>, indépendamment de la qualité de son auteur :
+<ul><li>la <b>lettre de change</b> ;</li>
+<li>le <b>cautionnement de dettes commerciales</b>.</li></ul>`},
+
+{id:"T1-12",theme:1,type:"regle",
+ recto:"<b>Cas pratique :</b> une caution <b>non commerçante</b> garantit la dette d'une société. Quand son cautionnement est-il <b>commercial</b> ? La seule qualité d'associé minoritaire suffit-elle ?",
+ dos:`<h4>Règle</h4>Le cautionnement d'une dette commerciale est un acte de commerce <b>par la forme</b> (<span class="art">L. 110-1, 10° et 11° C. com.</span>). La jurisprudence ajoute l'exigence d'un <b>intérêt patrimonial personnel</b> de la caution dans la dette garantie.
+<h4>Enquête</h4><ul><li>Existe-t-il un cautionnement ?</li><li>La dette garantie est-elle <b>commerciale</b> ?</li><li>La caution a-t-elle un <b>intérêt patrimonial personnel</b> dans l'opération ?</li></ul>
+<div class="arr"><b>⚖️ Cass. com., 16 mars 1993</b> — le cautionnement peut être commercial lorsque la caution non commerçante possède un <b>intérêt patrimonial personnel</b> dans la dette garantie.</div>
+<div class="arr"><b>⚖️ Cass. com., 21 février 2006</b> — la seule qualité d'<b>associé minoritaire ne suffit pas</b> : il faut examiner son <b>implication dans la société</b> (participation à sa création, pouvoirs, rôle).</div>`},
+
+{id:"T1-13",theme:1,type:"regle",
+ recto:"<b>Cas pratique :</b> un <b>particulier</b> accomplit un acte civil en vue d'exercer une activité commerciale. Cet acte devient-il commercial <b>par accessoire</b> ? Quelle condition supplémentaire depuis 2021 ?",
+ dos:`<h4>Principe</h4>« <b>L'accessoire suit le principal</b> » : un acte initialement civil devient commercial lorsqu'il est accompli <b>pour les besoins d'une activité commerciale</b>.
+<h4>Enquête</h4><ul>
+<li>L'acte est-il <b>civil par sa nature</b> ?</li>
+<li>La personne exerce-t-elle une <b>activité commerciale</b> ?</li>
+<li>L'acte est-il <b>lié</b> à cette activité ? Accompli <b>pour ses besoins</b> ?</li>
+<li>Est-il <b>indispensable</b> à son exercice lorsque cette exigence s'applique ?</li></ul>
+<div class="arr"><b>⚖️ Cass. com., 8 décembre 2021</b> — l'acte accompli par un <b>particulier</b> en vue d'exercer une activité commerciale ne devient commercial par accessoire que s'il est <b>indispensable</b> à l'exercice de cette activité.</div>
+<div class="arr"><b>⚖️ Cass. com., 16 mars 1993</b> — cautionnement et intérêt patrimonial personnel · <b>Cass. com., 26 mars 1996</b> — à rapprocher de la commercialité par accessoire et de l'intérêt de l'opération · <b>Cass. com., 21 février 2006</b> — appréciation concrète de l'intérêt patrimonial.</div>`},
+
+{id:"T1-D1",theme:1,type:"date",ref:"Cass. com., promotion immobilière (exception à l'achat d'immeuble pour revendre)",y:2018,m:1,d:10},
+{id:"T1-D2",theme:1,type:"date",ref:"Cass. civ. 1re, panneaux photovoltaïques : la seule revente d'électricité ne suffit pas, examiner la finalité de l'installation",y:2016,m:2,d:25},
+{id:"T1-D3",theme:1,type:"date",ref:"Cass. civ. 1re, photovoltaïques : critères de la finalité (énergie consommée/revendue, usage des revenus, destination)",y:2019,m:1,d:9},
+{id:"T1-D4",theme:1,type:"date",ref:"Cass. com., photovoltaïques : production principalement destinée à la revente = activité commerciale possible",y:2022,m:11,d:23},
+{id:"T1-D5",theme:1,type:"date",ref:"Cass. com., achat d'aliments pour nourrir les animaux ≠ achat pour revendre (activité agricole)",y:1995,m:4,d:11},
+{id:"T1-D6",theme:1,type:"date",ref:"Cass. com., perte du caractère civil agricole si le cycle biologique devient accessoire",y:2010,m:7,d:13},
+{id:"T1-D7",theme:1,type:"date",ref:"Cass. com., cautionnement commercial si intérêt patrimonial personnel de la caution",y:1993,m:3,d:16},
+{id:"T1-D8",theme:1,type:"date",ref:"Cass. com., la seule qualité d'associé minoritaire ne suffit pas (intérêt patrimonial apprécié concrètement)",y:2006,m:2,d:21},
+{id:"T1-D9",theme:1,type:"date",ref:"Cass. com., acte d'un particulier : commercial par accessoire seulement s'il est indispensable à l'activité",y:2021,m:12,d:8},
+{id:"T1-D10",theme:1,type:"date",ref:"Cass. com., à rapprocher de la commercialité par accessoire et de l'intérêt de l'opération",y:1996,m:3,d:26},
+
+/* ---------- THEME 2 : REGIME ---------- */
+{id:"T2-1",theme:2,type:"regle",
+ recto:"Comment se <b>prouvent les actes de commerce</b> à l'égard des commerçants ? Sur quel article ? Quelle différence avec les actes civils ?",
+ dos:`<h4>Règle (majeure)</h4><span class="art">L. 110-3 C. com.</span> : à l'égard des commerçants, les actes de commerce peuvent se prouver <b>par tous moyens</b>, à moins qu'il n'en soit autrement disposé par la loi.
+<h4>Portée</h4>La preuve commerciale est <b>libre</b>, contrairement au principe de <b>preuve écrite</b> applicable à certains actes civils.
+<h4>Enquête</h4><ul>
+<li>Une partie est-elle commerçante ? → examiner L. 110-3.</li>
+<li>L'acte est-il commercial ? → liberté de preuve.</li>
+<li>L'acte est-il <b>civil pour les deux parties</b> ? → revenir aux règles civiles de preuve.</li>
+<li>Existe-t-il une <b>exception légale</b> ? → appliquer la règle spéciale.</li></ul>`},
+
+{id:"T2-2",theme:2,type:"regle",
+ recto:"Qu'est-ce qu'un <b>acte mixte</b> ? Comment déterminer le régime de preuve applicable ?",
+ dos:`<h4>Définition</h4>Acte <b>commercial pour une partie</b> et <b>civil pour l'autre</b>.
+<h4>Règle (majeure)</h4>Le régime de preuve s'apprécie <b>en fonction de la qualité de la partie contre laquelle la preuve est invoquée</b> :
+<ul><li>le <b>non-commerçant</b> bénéficie de la <b>protection des règles civiles</b> de preuve ;</li>
+<li>le <b>commerçant</b> peut se voir opposer les règles de <b>preuve commerciale</b> (liberté de preuve).</li></ul>`},
+
+{id:"T2-3",theme:2,type:"regle",
+ recto:"Dans un <b>acte mixte</b>, le non-commerçant peut-il choisir ses règles de preuve et sa juridiction ? Et le commerçant peut-il imposer la liberté de preuve ?",
+ dos:`<h4>Règles à retenir</h4><ul>
+<li>Le <b>non-commerçant</b> bénéficie en principe d'une <b>liberté de choix</b> : les règles de preuve qui lui sont favorables <b>et</b> la juridiction (civile ou commerciale).</li>
+<li>Le <b>commerçant</b> <b>ne peut pas</b> automatiquement opposer la liberté de preuve commerciale au non-commerçant.</li></ul>`},
+
+{id:"T2-4",theme:2,type:"regle",
+ recto:"Quelles contestations relèvent du <b>tribunal de commerce</b> (L. 721-3) ?",
+ dos:`<h4>Règle (majeure)</h4><span class="art">L. 721-3 C. com.</span> — les tribunaux de commerce connaissent notamment :
+<ul>
+<li><b>1.</b> des contestations relatives aux <b>engagements entre commerçants</b>, entre artisans, entre établissements de crédit ou sociétés de financement ;</li>
+<li><b>2.</b> des contestations relatives aux <b>sociétés commerciales</b> ;</li>
+<li><b>3.</b> des contestations relatives aux <b>actes de commerce entre toutes personnes</b>.</li></ul>
+<h4>Méthode</h4>Identifier les <b>qualités des parties</b> et la <b>nature de l'acte</b> litigieux.`},
+
+{id:"T2-5",theme:2,type:"regle",
+ recto:"<b>Acte mixte</b> : commerçant contre particulier. Qui choisit la juridiction ? Où le commerçant doit-il agir ?",
+ dos:`<h4>Règle</h4><ul>
+<li>Le <b>non-commerçant</b> dispose en principe d'une <b>option de juridiction</b> (civile ou commerciale).</li>
+<li>Le <b>commerçant</b> doit agir devant le <b>juge civil</b>.</li></ul>`},
+
+{id:"T2-6",theme:2,type:"regle",
+ recto:"Une <b>clause attributive de compétence territoriale</b> est-elle valable ? Sur quel texte ?",
+ dos:`<h4>Règle</h4><span class="art">Art. 48 Code de procédure civile</span> : toute clause qui déroge aux règles de compétence territoriale est <b>réputée non écrite</b>.
+<h4>Exceptions</h4>Valable <b>entre commerçants</b> <b>et</b> si la clause est spécifiée de façon <b>très apparente</b>.`},
+
+{id:"T2-7",theme:2,type:"regle",
+ recto:"Quelle est la <b>prescription</b> applicable aux obligations nées à l'occasion du commerce ? (article + point de départ civil)",
+ dos:`<h4>Règle commerciale</h4><span class="art">L. 110-4 C. com.</span> : prescription de <b>5 ans</b> pour les obligations nées à l'occasion du commerce <b>entre commerçants</b> ou <b>entre commerçants et non-commerçants</b>, sous réserve des prescriptions spéciales.
+<h4>Référence civile</h4><span class="art">Art. 2224 C. civ.</span> : les actions personnelles ou mobilières se prescrivent par <b>5 ans</b> à compter du jour où le titulaire d'un droit a <b>connu ou aurait dû connaître</b> les faits lui permettant de l'exercer.
+<h4>Enquête</h4>Nature de l'action ? Date de naissance du droit ? Connaissance des faits ? Prescription spéciale ?`},
+
+{id:"T2-8",theme:2,type:"regle",
+ recto:"La <b>solidarité passive</b> se présume-t-elle en matière commerciale ? Définis-la et donne les indices à vérifier.",
+ dos:`<h4>Définition</h4>Le créancier peut demander à <b>un seul débiteur</b> de payer la <b>totalité</b> de la dette.
+<h4>Règle</h4>En matière commerciale, la solidarité passive est <b>traditionnellement présumée</b> entre codébiteurs engagés dans une <b>même opération commerciale</b>, sous réserve de la situation concrète et des règles particulières.
+<h4>Enquête</h4><ul>
+<li>Plusieurs débiteurs ?</li>
+<li>Engagés dans une <b>même opération commerciale</b> ?</li>
+<li>Participent-ils tous à l'activité ?</li>
+<li>Prêt ou engagement destiné à <b>l'exploitation de leur commerce</b> ?</li></ul>`},
+
+{id:"T2-9",theme:2,type:"regle",
+ recto:"La <b>solidarité active</b> se présume-t-elle, même en matière commerciale ?",
+ dos:`<h4>Définition</h4>Plusieurs créanciers pourraient réclamer ensemble la totalité d'une créance.
+<h4>Règle</h4><div class="warn">⚠️ La solidarité active <b>ne se présume pas</b>, même en matière commerciale. Elle doit résulter d'une <b>disposition</b> ou d'une <b>stipulation particulière</b>.</div>`},
+
+/* ---------- THEME 3 : COMMERCANTS ---------- */
+{id:"T3-1",theme:3,type:"regle",
+ recto:"Comment le Code de commerce <b>définit le commerçant</b> ? Quelles conditions cumulatives vérifier après l'existence d'un acte de commerce ?",
+ dos:`<h4>Règle</h4><span class="art">L. 121-1 C. com.</span> : sont commerçants ceux qui exercent des <b>actes de commerce</b> et en font leur <b>profession habituelle</b>.
+<h4>Conditions à vérifier ensuite</h4><ul>
+<li><b>Profession habituelle</b> ;</li>
+<li><b>Indépendance</b> ;</li>
+<li><b>Agir en son nom et pour son compte</b>.</li></ul>
+<div class="warn">⚠️ Un acte de commerce <b>isolé</b> ne suffit pas à caractériser la qualité de commerçant.</div>`},
+
+{id:"T3-2",theme:3,type:"regle",
+ recto:"Quels indices permettent de caractériser la <b>profession habituelle</b> ?",
+ dos:`<h4>Enquête</h4><ul>
+<li>Activité <b>répétée</b> ?</li>
+<li><b>Organisation professionnelle</b> ?</li>
+<li><b>Revenus réguliers</b> tirés de cette activité ?</li>
+<li>Activité isolée ou véritable <b>profession</b> ?</li></ul>`},
+
+{id:"T3-3",theme:3,type:"regle",
+ recto:"Pourquoi un <b>salarié</b> n'est-il pas commerçant ? Un <b>franchisé</b> peut-il l'être malgré sa dépendance économique ?",
+ dos:`<h4>Indépendance</h4>Vérifier : sous l'autorité d'un employeur ? Lien de <b>subordination</b> ? Agit pour <b>son propre compte</b> ? Supporte les <b>risques</b> de l'activité ?
+<ul>
+<li><b>Salariés</b> : pas commerçants du seul fait qu'ils participent à des opérations commerciales — ils agissent <b>pour le compte de leur employeur</b>.</li>
+<li><b>Franchisés</b> : peuvent avoir la qualité de commerçant, même s'ils dépendent <b>économiquement</b> du franchiseur, lorsqu'ils exploitent leur activité <b>indépendamment</b>.</li></ul>`},
+
+{id:"T3-4",theme:3,type:"regle",
+ recto:"Le <b>dirigeant</b> d'une société commerciale est-il automatiquement commerçant ? Quelles distinctions opérer (dirigeant, salarié, mandataire) ?",
+ dos:`<h4>Agir en son nom et pour son compte</h4>Distinguer :
+<ul>
+<li>le <b>commerçant</b> qui exploite personnellement ;</li>
+<li>le <b>dirigeant</b> qui agit au nom de la société → <b>pas automatiquement commerçant à titre personnel</b> ;</li>
+<li>le <b>salarié</b> qui agit pour son employeur ;</li>
+<li>le <b>mandataire</b> qui intervient pour le compte d'autrui.</li></ul>`},
+
+{id:"T3-5",theme:3,type:"regle",
+ recto:"Dans quelles sociétés les <b>associés</b> ont-ils personnellement la qualité de commerçant ? (SNC, SCS, SCA, SARL/EURL, SA/SAS)",
+ dos:`<h4>Règle</h4><span class="art">L. 210-1 C. com.</span> : la commercialité de la société <b>n'entraîne pas</b> nécessairement celle de ses associés.
+<ul>
+<li>✅ <b>SNC</b> : associés commerçants.</li>
+<li>✅ <b>SCS</b> : associés <b>commandités</b> commerçants.</li>
+<li>✅ <b>SCA</b> : actionnaires <b>commandités</b> commerçants.</li>
+<li>❌ <b>SARL / EURL</b> : associés non commerçants du seul fait de leur qualité.</li>
+<li>❌ <b>Sociétés par actions</b> (notamment SA et SAS) : actionnaires non commerçants.</li></ul>
+<div class="warn">⚠️ Distinguer les sociétés à risque limité des sociétés où les associés sont eux-mêmes commerçants (notamment la SNC).</div>`},
+
+{id:"T3-6",theme:3,type:"regle",
+ recto:"Quelles <b>professions sont incompatibles</b> avec la qualité de commerçant ? Et l'exemple du personnel d'un avocat ?",
+ dos:`<h4>Professions incompatibles</h4><ul>
+<li><b>Fonctionnaires</b> ;</li>
+<li><b>Professions libérales réglementées</b> ;</li>
+<li>Personnes frappées d'<b>interdiction légale</b> d'exercer le commerce.</li></ul>
+<div class="arr"><b>⚖️ Cass. soc., 27 juin 2012</b> — une secrétaire d'avocat ne devient pas commis commercial du seul contact avec la clientèle, car son employeur, avocat, n'a <b>pas la qualité de commerçant</b>.</div>`},
+
+{id:"T3-7",theme:3,type:"regle",
+ recto:"Quelles conditions pour qu'un <b>étranger hors UE</b> exerce une activité commerciale en France ? Et pour un ressortissant de l'UE ?",
+ dos:`<h4>Étrangers hors UE</h4>✅ Possession d'un <b>titre de séjour</b> permettant l'exercice d'une activité commerciale.
+<h4>Ressortissants de l'UE</h4>🇪🇺 <b>Mêmes règles que les Français</b>.`},
+
+{id:"T3-8",theme:3,type:"regle",
+ recto:"Quels points vérifier concernant la <b>capacité</b> pour exercer le commerce ?",
+ dos:`<h4>Capacité et interdictions</h4>Rechercher :
+<ul>
+<li>La <b>majorité</b> ou l'<b>émancipation</b> ;</li>
+<li>Les éventuelles <b>incapacités</b> ;</li>
+<li>Les <b>interdictions de gérer</b> ;</li>
+<li>Les <b>déchéances</b> et sanctions professionnelles.</li></ul>`},
+
+{id:"T3-9",theme:3,type:"regle",
+ recto:"Quels sont les <b>trois statuts du conjoint</b> d'un commerçant (L. 121-4) ? Rémunération et caractéristiques de chacun ? Et les partenaires PACS / concubins ?",
+ dos:`<h4>Règle</h4><span class="art">L. 121-3 C. com.</span> : le conjoint doit exercer une <b>activité commerciale distincte</b> pour avoir personnellement la qualité de commerçant.
+<h4>Trois statuts (L. 121-4 C. com.)</h4><ul>
+<li><b>Conjoint collaborateur</b> : participe à l'activité ; ❌ pas de rémunération (dividendes) ; possible au maximum <b>5 ans</b> avant changement de statut.</li>
+<li><b>Conjoint associé</b> : participe en détenant des <b>parts ou actions</b> ; rémunération = ✅ <b>dividendes</b>.</li>
+<li><b>Conjoint salarié</b> : travaille dans l'entreprise ; ✅ <b>contrat de travail</b> ; rémunération = salaire.</li></ul>
+<h4>Extension</h4><span class="art">L. 121-8 C. com.</span> : les règles relatives au conjoint sont étendues aux personnes liées par un <b>PACS</b> ou vivant en <b>concubinage</b>, dans les conditions prévues par le texte.`},
+
+{id:"T3-10",theme:3,type:"regle",
+ recto:"Le <b>co-exploitant</b> d'un commerce peut-il avoir la qualité de commerçant ?",
+ dos:`<h4>Règle</h4>Le co-exploitant participe aux <b>décisions de l'entreprise</b> au même titre que l'autre exploitant, au titre d'une <b>activité indépendante</b>.
+<ul><li>Il peut avoir <b>personnellement la qualité de commerçant</b> ;</li>
+<li>Il doit satisfaire aux <b>conditions d'immatriculation</b> applicables.</li></ul>`},
+
+{id:"T3-11",theme:3,type:"regle",
+ recto:"Quelles protections du <b>patrimoine</b> : gestion des biens communs, actes importants (fonds de commerce), résidence principale de l'entrepreneur individuel ?",
+ dos:`<h4>Textes</h4><ul>
+<li><span class="art">Art. 1421 C. civ.</span> : principe de <b>gestion concurrente</b> des biens communs par les époux.</li>
+<li><span class="art">Art. 1424 C. civ.</span> : certains actes importants portant sur des biens communs, notamment <b>le fonds de commerce</b>, nécessitent le <b>consentement des deux époux</b>.</li>
+<li><span class="art">L. 526-1 C. com.</span> : protection de la <b>saisie de la résidence principale</b> de l'entrepreneur individuel, hormis, si tel est le cas, la partie du domicile utilisée à titre professionnel.</li></ul>`},
+
+{id:"T3-D1",theme:3,type:"date",ref:"Cass. soc., la secrétaire d'avocat n'est pas commerçante : l'employeur (avocat) n'a pas la qualité de commerçant",y:2012,m:6,d:27},
+
+/* ---------- THEME 4 : SOCIETES ---------- */
+{id:"T4-1",theme:4,type:"regle",
+ recto:"De quoi dépend le <b>caractère commercial d'une société</b> ? Sur quel article ?",
+ dos:`<h4>Règle</h4><span class="art">L. 210-1 C. com.</span> : le caractère commercial d'une société dépend de sa <b>forme</b> ou de son <b>objet</b>.`},
+
+{id:"T4-2",theme:4,type:"regle",
+ recto:"Cite les sociétés <b>commerciales par la forme</b> (quelle que soit leur activité).",
+ dos:`<h4>Sociétés commerciales par la forme</h4>Commerciales quelle que soit leur activité :
+<p><b>SNC</b> · <b>SCS</b> · <b>SARL</b> · <b>SA</b> · <b>SAS</b> · <b>EURL</b> · <b>SCA</b></p>`},
+
+{id:"T4-3",theme:4,type:"regle",
+ recto:"Comment apprécier la <b>commercialité par l'objet</b> d'une société ? Une société civile peut-elle exercer une activité commerciale ?",
+ dos:`<h4>Règle</h4>Il faut examiner l'<b>activité réellement exercée</b> par la société.
+<ul><li>Une société constituée sous une <b>forme civile</b> peut exercer une <b>activité commerciale</b>, sous réserve des règles applicables à sa forme et à son objet.</li></ul>`},
+
+{id:"T4-4",theme:4,type:"regle",
+ recto:"Si la société est commerciale, tous ses <b>associés</b> sont-ils commerçants ?",
+ dos:`<h4>Règle</h4><div class="warn">⚠️ La commercialité de la société <b>n'entraîne pas</b> que tous ses associés soient commerçants (voir L. 210-1 C. com. : seuls les associés de SNC, commandités de SCS/SCA sont commerçants).</div>`},
+
+{id:"T4-5",theme:4,type:"regle",
+ recto:"Quel tribunal est compétent pour les <b>litiges concernant les sociétés commerciales</b> ? Et pour une SARL vétérinaire (objet civil) ?",
+ dos:`<h4>Règle</h4><span class="art">L. 721-3, 2° C. com.</span> : compétence du <b>tribunal de commerce</b> pour les contestations relatives aux sociétés commerciales.
+<div class="arr"><b>⚖️ Cass. com., 28 mai 2025</b> — compétence du tribunal de commerce retenue pour un litige concernant une société vétérinaire constituée sous forme de <b>SARL</b>, malgré son objet professionnel civil.</div>`},
+
+{id:"T4-D1",theme:4,type:"date",ref:"Cass. com., compétence du tribunal de commerce pour un litige d'une SARL vétérinaire (objet professionnel civil)",y:2025,m:5,d:28},
+
+/* ---------- THEME 5 : FONDS DE COMMERCE ---------- */
+{id:"T5-1",theme:5,type:"regle",
+ recto:"Définis le <b>fonds de commerce</b> : nature juridique, composition, organisation, personnalité.",
+ dos:`<h4>Définition</h4>Le fonds de commerce est un <b>bien meuble incorporel</b> composé de plusieurs éléments <b>corporels et incorporels</b>, <b>organisé</b> en vue de l'exploitation d'une activité commerciale.
+<ul><li>Il <b>appartient à son propriétaire</b> ;</li>
+<li>Il n'a <b>pas de personnalité juridique propre</b>.</li></ul>`},
+
+{id:"T5-2",theme:5,type:"regle",
+ recto:"Quel est l'<b>élément indispensable</b> du fonds de commerce ? Quels indices permettent d'établir l'existence d'une <b>clientèle propre</b> ?",
+ dos:`<h4>Principe</h4><div class="warn">⚠️ Sans <b>clientèle propre</b> = pas de fonds de commerce autonome. À vérifier en premier.</div>
+<ul><li>Clientèle <b>habituelle</b> ;</li><li>Clientèle <b>attirée directement par l'activité</b> du fonds.</li></ul>
+<h4>Indices (enquête)</h4><ul>
+<li>Clients <b>réguliers</b> ? Attirés par <b>ce commerce en particulier</b> ?</li>
+<li><b>Autonomie</b> ? Organisation <b>libre</b> de son activité ?</li>
+<li><b>Dépendance</b> à un établissement extérieur ?</li>
+<li><b>Réputation</b> ?</li></ul>`},
+
+{id:"T5-3",theme:5,type:"regle",
+ recto:"<b>Jurisprudence clientèle</b> : centre commercial, clientèle prépondérante ou non, franchisé, cessation temporaire, matériel + lieu attractif. Quelles solutions ?",
+ dos:`<h4>Les 6 arrêts à connaître</h4>
+<div class="arr"><b>⚖️ Cass. civ., 5 février 2003</b> — les <b>contraintes imposées par le centre commercial</b> peuvent priver l'exploitant de l'<b>autonomie de gestion</b> nécessaire.</div>
+<div class="arr"><b>⚖️ Cass. civ., 19 mars 2003</b> — la clientèle propre n'a <b>pas besoin d'être prépondérante</b> par rapport à celle de l'établissement d'accueil.</div>
+<div class="arr"><b>⚖️ Cass. civ., 19 janvier 2005</b> — des contraintes incompatibles avec le <b>libre exercice de l'activité</b> peuvent exclure le statut protecteur des <b>baux commerciaux</b>.</div>
+<div class="arr"><b>⚖️ Cass. civ., 27 mars 2002</b> — un <b>franchisé</b> peut être propriétaire de la <b>clientèle locale</b> qu'il crée grâce à son activité, ses moyens et ses risques, même si la marque du franchiseur attire les clients.</div>
+<div class="arr"><b>⚖️ Cass. civ., 15 septembre 2010</b> — la <b>cessation temporaire</b> de l'exploitation ne fait pas nécessairement disparaître le fonds si une <b>clientèle actuelle et certaine subsiste</b>.</div>
+<div class="arr"><b>⚖️ Cass. civ., 5 avril 2018</b> — le <b>matériel</b> et l'<b>autorisation d'exercer dans un lieu attractif</b> ne suffisent pas : il faut établir l'existence d'une <b>clientèle propre</b>.</div>`},
+
+{id:"T5-4",theme:5,type:"regle",
+ recto:"Quel article énumère les <b>éléments du fonds de commerce</b> ? Quel sort pour les <b>contrats de travail</b> en cas de modification de la situation juridique de l'employeur ?",
+ dos:`<h4>Textes</h4><ul>
+<li><span class="art">L. 141-5 C. com.</span> : énumère les éléments compris dans le fonds de commerce.</li>
+<li><span class="art">L. 1224-1 C. trav.</span> : en cas de modification de la situation juridique de l'employeur, les <b>contrats de travail en cours subsistent</b> avec le nouvel employeur.</li></ul>`},
+
+{id:"T5-5",theme:5,type:"regle",
+ recto:"<b>Location-gérance</b> : définition (L. 144-1), conditions de validité, sort des dettes (L. 144-7) et des salariés ? Jurisprudence ?",
+ dos:`<h4>Définition</h4><span class="art">L. 144-1 C. com.</span> : contrat par lequel le <b>propriétaire ou l'exploitant</b> d'un fonds de commerce en <b>concède la location</b> à un gérant qui l'exploite <b>à ses risques et périls</b>. Le propriétaire conserve la <b>propriété</b> du fonds ; le locataire-gérant assure l'exploitation.
+<h4>Enquête</h4><ul>
+<li>Existence d'un fonds de commerce ?</li>
+<li>Le propriétaire conserve la <b>propriété</b> ?</li>
+<li>Une autre personne exploite ? <b>À ses risques et périls</b> ? → alors elle a la <b>qualité de commerçant</b>.</li>
+<li>Qui supporte les dettes d'exploitation ? → <b>solidarité du loueur</b> pour certaines dettes du locataire-gérant <b>jusqu'à la publication du contrat</b> dans les conditions légales (<span class="art">L. 144-7 C. com.</span>).</li>
+<li>Qui emploie et dirige les salariés ? → leurs contrats suivent le régime de <span class="art">L. 1224-1 C. trav.</span></li></ul>
+<div class="arr"><b>⚖️ Cass. com., 10 février 2021</b> — la location-gérance suppose l'existence <b>préalable</b> d'un fonds de commerce doté d'une <b>clientèle propre</b>.</div>
+<div class="arr"><b>⚖️ Cass. com., 9 juillet 2019</b> — la restitution du fonds suppose de vérifier son <b>exploitabilité réelle</b>, notamment l'existence d'une <b>clientèle effective</b>, pour déterminer le sort des salariés.</div>`},
+
+{id:"T5-6",theme:5,type:"regle",
+ recto:"<b>Gérance-mandat</b> (L. 146-1) : définition et tableau comparatif avec la <b>location-gérance</b> (propriété, exploitation, compte, risques, statut).",
+ dos:`<h4>Définition</h4><span class="art">L. 146-1 C. com.</span> : le <b>gérant-mandataire</b> exploite le fonds <b>pour le compte du mandant</b>, propriétaire du fonds, dans le cadre d'un <b>mandat</b>. <i>À ne pas confondre avec la location-gérance !</i>
+<h4>Tableau comparatif</h4><ul>
+<li><b>Propriété du fonds</b> : loueur (LG) / mandant (GM).</li>
+<li><b>Exploitation</b> : locataire-gérant / gérant-mandataire.</li>
+<li><b>Compte de l'exploitation</b> : pour son propre compte (LG) / pour le compte du mandant (GM).</li>
+<li><b>Risques</b> : à ses risques et périls (LG) / régime du mandat (GM).</li>
+<li><b>Statut</b> : commerçant s'il remplit les conditions (LG) / mandataire, statut spécifique (GM).</li></ul>`},
+
+{id:"T5-7",theme:5,type:"regle",
+ recto:"Quand une <b>gérance-mandat</b> peut-elle être requalifiée en <b>contrat de travail</b> ? Quelles autres règles applicables (rupture brutale, non-concurrence) ?",
+ dos:`<h4>Jurisprudence</h4>
+<div class="arr"><b>⚖️ Cass. soc., 16 janvier 2008</b> — une gérance-mandat peut être <b>requalifiée en contrat de travail</b> lorsqu'un <b>lien de subordination</b> est caractérisé.</div>
+<div class="arr"><b>⚖️ Cass. com., 2 octobre 2019</b> — les règles de la <b>rupture brutale</b> peuvent s'appliquer à la gérance-mandat ; une clause de <b>non-concurrence disproportionnée</b> peut être annulée.</div>
+<h4>Enquête requalification</h4><ul>
+<li>Gérant soumis à des <b>directives</b> ?</li>
+<li><b>Contrôle</b> de son activité ?</li>
+<li>Peut-il organiser <b>librement</b> son travail ?</li>
+<li><b>Pouvoir de sanction</b> ?</li></ul>`},
+
+{id:"T5-D1",theme:5,type:"date",ref:"Cass. civ., contraintes du centre commercial pouvant priver l'exploitant d'autonomie de gestion",y:2003,m:2,d:5},
+{id:"T5-D2",theme:5,type:"date",ref:"Cass. civ., la clientèle propre n'a pas besoin d'être prépondérante par rapport à celle de l'établissement d'accueil",y:2003,m:3,d:19},
+{id:"T5-D3",theme:5,type:"date",ref:"Cass. civ., contraintes incompatibles avec le libre exercice → exclusion du statut des baux commerciaux",y:2005,m:1,d:19},
+{id:"T5-D4",theme:5,type:"date",ref:"Cass. civ., le franchisé peut être propriétaire de la clientèle locale qu'il crée",y:2002,m:3,d:27},
+{id:"T5-D5",theme:5,type:"date",ref:"Cass. civ., la cessation temporaire ne fait pas disparaître le fonds si une clientèle actuelle et certaine subsiste",y:2010,m:9,d:15},
+{id:"T5-D6",theme:5,type:"date",ref:"Cass. civ., matériel + autorisation d'exercer dans un lieu attractif ne suffisent pas : il faut une clientèle propre",y:2018,m:4,d:5},
+{id:"T5-D7",theme:5,type:"date",ref:"Cass. com., la location-gérance suppose un fonds préexistant doté d'une clientèle propre",y:2021,m:2,d:10},
+{id:"T5-D8",theme:5,type:"date",ref:"Cass. com., restitution du fonds : vérifier l'exploitabilité réelle (clientèle effective) pour le sort des salariés",y:2019,m:7,d:9},
+{id:"T5-D9",theme:5,type:"date",ref:"Cass. soc., requalification de la gérance-mandat en contrat de travail (subordination)",y:2008,m:1,d:16},
+{id:"T5-D10",theme:5,type:"date",ref:"Cass. com., rupture brutale applicable à la gérance-mandat ; clause de non-concurrence disproportionnée annulée",y:2019,m:10,d:2},
+
+/* ---------- THEME 6 : TRANSMISSION ---------- */
+{id:"T6-1",theme:6,type:"regle",
+ recto:"Cite les <b>modes de transmission</b> du fonds de commerce et leur conséquence (vente, donation, succession, apport, location-gérance).",
+ dos:`<h4>Les modes</h4><ul>
+<li><b>Vente</b> — à titre <b>onéreux</b> : transfert de propriété contre un prix.</li>
+<li><b>Donation</b> — à titre <b>gratuit</b> : transfert sans contrepartie.</li>
+<li><b>Succession</b> — à titre <b>gratuit</b> : transmission à la suite d'un décès.</li>
+<li><b>Apport en société</b> — apport en <b>nature</b> : le fonds est apporté au patrimoine de la société.</li>
+<li><b>Location-gérance</b> — mise à disposition : transfert de l'<b>exploitation sans transfert de propriété</b>.</li></ul>`},
+
+{id:"T6-2",theme:6,type:"regle",
+ recto:"Quelle est la différence entre <b>cession de fonds</b> et <b>cession de parts sociales / titres</b> ? Que conserve la société en cas de cession de titres ?",
+ dos:`<h4>Cession de fonds</h4>Le <b>propriétaire du fonds</b> vend un élément de <b>son patrimoine</b>.
+<h4>Cession de parts sociales ou de titres</h4>Un <b>associé</b> vend ses parts ou ses actions. La société reste la <b>même personne morale</b> ; elle conserve en principe :
+<ul><li>ses <b>actifs</b> ;</li><li>ses <b>dettes</b> ;</li><li>ses <b>contrats</b> ;</li><li>ses <b>salariés</b> ;</li><li>son <b>bail</b>.</li></ul>`},
+
+{id:"T6-3",theme:6,type:"regle",
+ recto:"Qu'est-ce que le <b>nantissement du fonds de commerce</b> ? (nature de la garantie, dépossession ?)",
+ dos:`<h4>Définition</h4>Le nantissement est une <b>garantie réelle sans dépossession</b> qui permet au propriétaire d'un fonds de commerce (ou artisanal / agricole) de l'<b>affecter en garantie d'une dette professionnelle</b>, tout en <b>continuant à l'exploiter</b>.`},
+
+/* ---------- THEME 7 : BAIL DOMAINE ---------- */
+{id:"T7-1",theme:7,type:"regle",
+ recto:"Qu'est-ce que le <b>bail commercial</b> et quelles sont les <b>3 protections essentielles</b> du statut ? Quel est le principe d'application (L. 145-1) ?",
+ dos:`<h4>Définition</h4>Le bail commercial est un contrat de location portant sur les <b>locaux dans lesquels est exploité un fonds de commerce</b>. Le statut (<span class="art">L. 145-1 et s. C. com.</span>) est particulièrement protecteur du locataire, appelé le <b>preneur</b>.
+<h4>Les 3 protections essentielles</h4><ul>
+<li>Une <b>durée minimale de 9 ans</b> ;</li>
+<li>Un <b>droit au renouvellement</b> du bail ;</li>
+<li>Une <b>indemnité d'éviction</b> en cas de refus de renouvellement, sauf exceptions.</li></ul>
+<h4>Principe (L. 145-1)</h4>Statut applicable aux baux portant sur des immeubles ou locaux dans lesquels un fonds est exploité par un <b>commerçant ou industriel immatriculé</b> au registre compétent, ou par un <b>chef d'entreprise immatriculé au registre national des entreprises</b> pour l'activité artisanale. Suppose une <b>exploitation effective</b> dans les locaux.`},
+
+{id:"T7-2",theme:7,type:"regle",
+ recto:"Qui peut bénéficier du <b>statut des baux commerciaux</b> (qualité du preneur) ? Quelle confusion éviter ?",
+ dos:`<h4>Qualité du preneur</h4>Peuvent notamment bénéficier du statut :
+<ul><li>les <b>commerçants</b> ;</li><li>les <b>artisans</b> ;</li><li>les <b>industriels</b> relevant du texte.</li></ul>
+<div class="warn">⚠️ Ne pas confondre <b>activité économique</b> et <b>activité commerciale</b> : une profession libérale peut avoir une activité économique sans être commerciale.</div>`},
+
+{id:"T7-3",theme:7,type:"regle",
+ recto:"Le bailleur peut-il invoquer un <b>défaut d'immatriculation</b> alors qu'il le connaissait déjà ? Que faut-il par ailleurs (clientèle et activité réelle) ?",
+ dos:`<h4>Jurisprudence</h4>
+<div class="arr"><b>⚖️ Cass. civ. 3e, 20 avril 2023</b> — le défaut d'immatriculation peut être invoqué par le bailleur <b>au moment où le droit au renouvellement est examiné</b>, même s'il connaissait déjà ce défaut.</div>
+<h4>Clientèle et activité réelle</h4>Le preneur doit <b>réellement exploiter</b> une activité permettant de caractériser une <b>clientèle commerciale, artisanale ou industrielle</b>.`},
+
+{id:"T7-4",theme:7,type:"regle",
+ recto:"Quelles <b>activités non commerciales</b> peuvent bénéficier du statut des baux commerciaux (L. 145-2) ? Extension légale vs conventionnelle ?",
+ dos:`<h4>Règle (L. 145-2)</h4>Certaines activités qui ne sont pas commerciales par nature peuvent bénéficier du statut : <b>établissements d'enseignement</b>, <b>auto-écoles</b>, certaines <b>professions libérales</b>.
+<h4>Deux situations</h4><ul>
+<li><b>Application légale</b> : le statut s'applique en raison des conditions prévues par la loi.</li>
+<li><b>Extension conventionnelle</b> : les parties décident de soumettre leur bail au statut alors même que les conditions habituelles ne sont pas toutes réunies.</li></ul>
+<div class="arr"><b>⚖️ Cass. civ. 3e, 28 mai 2020</b> — une clause soumettant expressément le bail au statut, même si les conditions d'application ne sont pas remplies, pouvait traduire la <b>renonciation du bailleur</b> à invoquer notamment le défaut d'immatriculation.</div>
+<h4>Méthode</h4>Rechercher la <b>volonté contractuelle</b> et la <b>portée exacte de la clause</b> d'extension.`},
+
+{id:"T7-5",theme:7,type:"regle",
+ recto:"Le <b>bail dérogatoire</b> (L. 145-5) : durée maximale ? Que se passe-t-il si le preneur reste en possession à l'expiration ? Prescriptible ?",
+ dos:`<h4>Règle (L. 145-5)</h4>Les parties peuvent <b>déroger au statut</b> en concluant un bail de courte durée, dans la limite d'une <b>durée totale de 3 ans</b>.
+<h4>À l'expiration</h4><ul>
+<li>Soit les parties <b>se séparent</b> : fin du contrat ;</li>
+<li>Soit le preneur <b>reste et est laissé en possession</b> par le bailleur → naissance <b>de plein droit</b> d'un bail commercial <b>statutaire</b>, sous les conditions légales.</li></ul>
+<div class="warn">⚠️ Le simple <b>maintien en possession</b> du preneur, avec l'accord du bailleur, peut faire naître <b>automatiquement</b> un bail commercial.</div>
+<div class="arr"><b>⚖️ Cass. civ. 3e, 25 mai 2023</b> — le bail statutaire naît <b>de plein droit</b> du maintien en possession après le bail dérogatoire (art. L. 145-5) ; la demande tendant à constater cette naissance <b>n'est pas soumise à prescription</b>.</div>`},
+
+{id:"T7-6",theme:7,type:"regle",
+ recto:"Qu'est-ce qu'une <b>convention d'occupation précaire</b> (L. 145-5-1) ? Échappe-t-elle au statut des baux commerciaux ?",
+ dos:`<h4>Règle (L. 145-5-1)</h4>La convention d'occupation précaire se caractérise, <b>quelle que soit sa durée</b>, par le fait que l'occupation des lieux n'est autorisée qu'en raison de <b>circonstances particulières de précarité indépendantes de la seule volonté des parties</b>.
+<p><i>Ex. : un local doit être prochainement démoli dans le cadre d'un projet d'aménagement urbain.</i></p>
+<h4>Portée</h4>Ce n'est <b>pas un bail commercial</b> → elle <b>échappe au statut</b>.
+<h4>Enquête</h4><ul>
+<li>Circonstance <b>objective</b> de précarité ?</li>
+<li>Extérieure à la <b>seule volonté des parties</b> ?</li>
+<li>Précarité <b>réelle</b> ?</li></ul>`},
+
+{id:"T7-7",theme:7,type:"regle",
+ recto:"Plusieurs <b>conventions d'occupation précaire successives</b> : à partir de quand court la <b>prescription biennale</b> de l'action en requalification ?",
+ dos:`<div class="arr"><b>⚖️ Cass. civ. 3e, 25 mai 2023</b> — en présence de plusieurs conventions successives d'occupation précaire, la <b>prescription biennale</b> de l'action en requalification court à compter de la <b>conclusion du contrat dont la requalification est demandée</b>, et non nécessairement du premier contrat.</div>`},
+
+{id:"T7-D1",theme:7,type:"date",ref:"Cass. civ. 3e, défaut d'immatriculation invocable au moment de l'examen du droit au renouvellement, même s'il était connu",y:2023,m:4,d:20},
+{id:"T7-D2",theme:7,type:"date",ref:"Cass. civ. 3e, clause d'extension conventionnelle du statut = renonciation possible du bailleur (défaut d'immatriculation)",y:2020,m:5,d:28},
+{id:"T7-D3",theme:7,type:"date",ref:"Cass. civ. 3e, bail statutaire né de plein droit du maintien en possession après bail dérogatoire ; action non prescriptible",y:2023,m:5,d:25},
+{id:"T7-D4",theme:7,type:"date",ref:"Cass. civ. 3e, occupation précaire : prescription biennale à compter du contrat dont la requalification est demandée",y:2023,m:5,d:25},
+
+/* ---------- THEME 8 : BAIL DUREE LOYER CESSION ---------- */
+{id:"T8-1",theme:8,type:"regle",
+ recto:"Quelle est la <b>durée légale minimale</b> d'un bail commercial ? (article)",
+ dos:`<h4>Règle</h4><span class="art">L. 145-4 C. com.</span> : le bail commercial est conclu pour une <b>durée minimale de 9 ans</b>.`},
+
+{id:"T8-2",theme:8,type:"regle",
+ recto:"Le preneur peut-il résilier le bail avant 9 ans ? À quelles échéances, avec quelles <b>formalités</b> ? Peut-il réclamer une indemnité d'éviction s'il part ?",
+ dos:`<h4>Règle</h4>Le preneur peut en principe mettre fin au bail à l'expiration de <b>chaque période de 3 ans</b> (éch. 3, 6, 9 ans).
+<h4>Conditions</h4><ul>
+<li>Délivrer un <b>congé</b> (mettre fin au contrat) ;</li>
+<li>Respecter un <b>préavis de 6 mois</b> ;</li>
+<li>Respecter les <b>formes légales de notification</b>.</li></ul>
+<div class="warn">⚠️ Lorsque le <b>preneur</b> prend l'initiative de quitter les lieux, il <b>ne peut pas</b> réclamer une <b>indemnité d'éviction</b> au bailleur au titre de ce départ.</div>`},
+
+{id:"T8-3",theme:8,type:"regle",
+ recto:"Dans quels cas une <b>clause de durée ferme</b> (interdiction de partir avant 9 ans) est-elle valable ? (exceptions L. 145-4)",
+ dos:`<h4>Exceptions légales (L. 145-4)</h4>Le bail peut écarter la faculté de résiliation triennale du preneur notamment si :
+<ul>
+<li>Le bail est conclu pour une durée <b>supérieure à 9 ans</b> ;</li>
+<li>Les locaux sont construits en vue d'une <b>seule utilisation</b> (locaux <b>monovalents</b>) ;</li>
+<li>Les locaux sont à <b>usage exclusif de bureaux</b>.</li></ul>
+<div class="warn">⚠️ Réflexe : si l'énoncé mentionne une clause interdisant au locataire de partir avant 9 ans, ne pas la considérer immédiatement comme valable ou nulle → vérifier si une <b>exception légale</b> s'applique.</div>`},
+
+{id:"T8-4",theme:8,type:"regle",
+ recto:"Le <b>bailleur</b> peut-il résilier librement à chaque échéance triennale ? Dans quels cas particuliers peut-il mettre fin au bail ?",
+ dos:`<h4>Règle</h4>Le bailleur ne bénéficie pas de la même liberté que le preneur : il <b>ne peut pas</b> librement mettre fin au bail à chaque échéance triennale.
+<h4>Hypothèses particulières</h4><ul>
+<li><b>Construction ou reconstruction</b> de l'immeuble ;</li>
+<li><b>Surélévation</b> de l'immeuble ;</li>
+<li>Certains <b>travaux de restauration immobilière</b>.</li></ul>`},
+
+{id:"T8-5",theme:8,type:"regle",
+ recto:"Différence entre <b>renouvellement</b> et <b>tacite prolongation</b> ? Que se passe-t-il à la fin des 9 ans sans congé ni demande ?",
+ dos:`<h4>Définitions</h4><ul>
+<li><b>Renouvellement</b> : naissance d'un <b>nouveau bail commercial</b>.</li>
+<li><b>Tacite prolongation</b> : le bail <b>continue après son terme</b> sans renouvellement formel.</li></ul>
+<h4>Fin des 9 ans</h4>Si aucune partie ne manifeste sa volonté de mettre fin au bail, celui-ci se poursuit par <b>tacite prolongation</b>.
+<div class="warn">⚠️ Le bail n'est <b>pas automatiquement renouvelé</b> pour une nouvelle durée de 9 ans : il continue pour une durée <b>indéterminée</b> jusqu'à ce qu'un <b>congé</b> ou une <b>demande de renouvellement</b> soit délivré.</div>`},
+
+{id:"T8-6",theme:8,type:"regle",
+ recto:"Quelles <b>formalités</b> pour un bail commercial conclu pour plus de <b>12 ans</b> ?",
+ dos:`<h4>Règle</h4>Le bail de plus de douze ans doit être établi par <b>acte authentique</b> et faire l'objet d'une <b>publication au service de la publicité foncière</b>.`},
+
+{id:"T8-7",theme:8,type:"regle",
+ recto:"<b>Droit au renouvellement</b> (L. 145-8) : quelles sont les 3 conditions ? Le bailleur est-il obligé de renouveler ? À quelles clauses s'opère le renouvellement ?",
+ dos:`<h4>Règle (L. 145-8)</h4>Le preneur bénéficie du droit au renouvellement s'il remplit les conditions légales :
+<ol>
+<li>Il doit être <b>propriétaire du fonds</b> exploité dans les locaux ;</li>
+<li>Le fonds doit avoir été <b>effectivement exploité au cours des 3 années</b> précédant la date d'expiration du bail ou de sa prolongation ;</li>
+<li>Il doit remplir les <b>conditions d'immatriculation</b> applicables.</li></ol>
+<h4>Le bailleur est-il obligé ?</h4><b>Non</b> : il peut refuser le renouvellement, mais il doit en principe <b>indemniser</b> le preneur (indemnité d'éviction). Le <b>droit au renouvellement</b> appartient au preneur ; le bailleur conserve la <b>faculté de refuser</b>.
+<h4>Modalités</h4>Le renouvellement s'opère en principe <b>aux mêmes clauses et conditions</b> que le bail expiré, sauf accord contraire et sous réserve de la <b>fixation du nouveau loyer</b>.`},
+
+{id:"T8-8",theme:8,type:"regle",
+ recto:"<b>Indemnité d'éviction</b> (L. 145-14) : quand est-elle due ? Quels postes de préjudice peut-elle couvrir ?",
+ dos:`<h4>Mécanisme (L. 145-14)</h4>Bailleur refuse le renouvellement → le preneur subit un préjudice → <b>indemnité d'éviction due en principe</b>. Elle répare le <b>préjudice réellement subi</b> du fait du non-renouvellement.
+<h4>Postes pouvant être pris en compte</h4><ul>
+<li>La <b>valeur marchande du fonds</b> ;</li>
+<li>Les frais de <b>déménagement</b> ;</li>
+<li>Les frais de <b>réinstallation</b> ;</li>
+<li>Les frais et indemnités liés à la <b>perte d'exploitation</b>.</li></ul>`},
+
+{id:"T8-9",theme:8,type:"regle",
+ recto:"Dans quels cas le bailleur peut-il refuser le renouvellement <b>sans indemnité</b> (L. 145-17) ? Quelles précautions de raisonnement ?",
+ dos:`<h4>Exceptions (L. 145-17)</h4>Le bailleur peut être <b>dispensé</b> de l'indemnité d'éviction notamment :
+<ul>
+<li><b>Motif grave et légitime</b> à l'encontre du preneur ;</li>
+<li><b>Insalubrité ou dangerosité</b> de l'immeuble dans les conditions légales.</li></ul>
+<h4>Exemples de fautes</h4><ul><li>Non-paiement des loyers ;</li><li>Dégradations des locaux ;</li><li>Non-respect des obligations contractuelles.</li></ul>
+<div class="warn">⚠️ Invoquer une faute <b>ne suffit pas</b> : vérifier qu'elle constitue effectivement un <b>motif grave et légitime</b> et le respect des <b>formalités légales</b>, notamment la <b>mise en demeure</b> lorsqu'elle est exigée.</div>`},
+
+{id:"T8-10",theme:8,type:"regle",
+ recto:"Quels sont les <b>3 mécanismes</b> de fixation/révision du loyer ? Et le rôle de L. 145-15 ?",
+ dos:`<h4>Trois mécanismes</h4><ol>
+<li>La <b>fixation du loyer initial</b> ;</li>
+<li>La <b>révision triennale</b> ;</li>
+<li>L'<b>indexation conventionnelle</b>.</li></ol>
+<h4>Article</h4><span class="art">L. 145-15 C. com.</span> : répute <b>non écrites</b> les clauses d'un bail commercial qui font <b>obstacle au droit au renouvellement</b> ou à certaines règles d'<b>ordre public</b> du statut des baux commerciaux.`},
+
+{id:"T8-11",theme:8,type:"regle",
+ recto:"Qu'est-ce que la <b>valeur locative</b> (L. 145-33) et de quels <b>critères</b> dépend-elle ?",
+ dos:`<h4>Règle (L. 145-33)</h4>Le loyer d'un bail commercial <b>renouvelé ou révisé</b> doit correspondre à sa <b>valeur locative</b>.
+<h4>Critères</h4><ul>
+<li>Caractéristiques du <b>local</b> ;</li>
+<li><b>Destination</b> des lieux ;</li>
+<li><b>Obligations respectives</b> des parties ;</li>
+<li><b>Facteurs locaux de commercialité</b> ;</li>
+<li><b>Prix pratiqués dans le voisinage</b>.</li></ul>`},
+
+{id:"T8-12",theme:8,type:"regle",
+ recto:"La <b>révision triennale</b> (L. 145-38) : à la demande de qui ? Encadrée par quels indices ?",
+ dos:`<h4>Règle (L. 145-38)</h4>Le loyer peut faire l'objet d'une <b>révision légale tous les 3 ans</b>, à la demande du <b>bailleur ou du locataire</b>.
+<h4>Indices légaux</h4><ul>
+<li><b>ILC</b> : indice des loyers <b>commerciaux</b> ;</li>
+<li><b>ILAT</b> : indice des loyers des activités <b>tertiaires</b>.</li></ul>
+<p>Révision en principe encadrée par la <b>variation de l'indice</b> légal applicable, sous réserve des conditions et exceptions prévues par les textes.</p>`},
+
+{id:"T8-13",theme:8,type:"regle",
+ recto:"<b>Clause d'indexation</b> (L. 145-39) : à partir de quelle variation peut-on demander la révision ? Jurisprudence (distorsion ponctuelle ; augmentation forfaitaire automatique) ?",
+ dos:`<h4>Règle (L. 145-39)</h4>Les parties peuvent prévoir une <b>clause d'échelle mobile</b> (variation périodique du loyer selon un indice de référence). Le bailleur ou le locataire peut demander la révision lorsque le loyer varie de <b>plus de 25 %</b> (plus d'un quart) par rapport au prix précédemment fixé contractuellement ou par décision judiciaire.
+<div class="arr"><b>⚖️ Cass. civ. 3e, 7 septembre 2023</b> — lorsqu'une clause d'indexation ne provoque une <b>distorsion qu'à une seule occasion</b>, seule la <b>stipulation</b> à l'origine de cette distorsion est réputée non écrite, et non nécessairement toute la clause.</div>
+<div class="arr"><b>⚖️ Cass. civ. 3e, 3 septembre 2026</b> — une augmentation <b>forfaitaire, automatique et périodique</b>, sans plafond ni limite de durée (en réalité une révision <b>unilatérale à la hausse</b>), est contraire aux règles d'<b>ordre public</b> de révision du loyer.</div>`},
+
+{id:"T8-14",theme:8,type:"regle",
+ recto:"<b>Plafonnement / déplafonnement</b> du loyer au renouvellement (L. 145-34) : principe et causes de déplafonnement ? Lissage « loi Pinel » ?",
+ dos:`<h4>Principe (L. 145-34)</h4>Lors du renouvellement, le loyer est en principe <b>plafonné</b> selon la variation de l'indice applicable.
+<h4>Causes de déplafonnement (à rechercher)</h4><ul>
+<li>Bail d'une durée contractuelle <b>supérieure à 9 ans</b> ;</li>
+<li><b>Prolongation tacite</b> ayant conduit à dépasser <b>12 ans</b> ;</li>
+<li>Modification <b>notable</b> : des caractéristiques du local, de la <b>destination</b> des lieux, des <b>obligations respectives</b> des parties, des <b>facteurs locaux de commercialité</b> ;</li>
+<li>Certains locaux particuliers : <b>monovalents, bureaux, terrains nus</b>.</li></ul>
+<p><i>Ex. : une station de métro ouvre à proximité, augmentant l'attractivité du quartier → déplafonnement possible si les conditions légales sont réunies.</i></p>
+<h4>Lissage — loi Pinel du 18 juin 2014</h4>L'augmentation annuelle ne peut en principe excéder <b>10 % du loyer</b> acquitté l'année précédente, dans les cas prévus par L. 145-34.`},
+
+{id:"T8-15",theme:8,type:"regle",
+ recto:"Le bailleur peut-il interdire au locataire de <b>céder son bail</b> avec le fonds (L. 145-16) ? Et la cession du <b>droit au bail seul</b> ?",
+ dos:`<h4>Règle (L. 145-16)</h4>Il est interdit d'empêcher un locataire commercial de <b>céder son bail</b> lorsqu'il cède son <b>fonds de commerce, son entreprise ou son patrimoine professionnel</b>. Les clauses d'interdiction sont <b>réputées non écrites</b>.
+<h4>Deux opérations à distinguer</h4><ul>
+<li><b>Cession du fonds avec le bail</b> : le bailleur ne peut pas l'interdire ; clause interdisant cette cession <b>réputée non écrite</b>.</li>
+<li><b>Cession du droit au bail seul</b> : transmission du seul droit de location ; le bailleur <b>peut encadrer</b> cette cession (conditions contractuelles possibles).</li></ul>`},
+
+{id:"T8-16",theme:8,type:"regle",
+ recto:"<b>Garantie solidaire du cédant</b> (L. 145-16-2) : à quoi sert la clause et pendant combien de temps peut-elle être invoquée ?",
+ dos:`<h4>Fonction</h4>Lorsque le bail contient une clause de <b>garantie du cédant</b>, le bailleur peut demander au locataire cédant de <b>répondre de certains loyers impayés</b> par le nouveau locataire.
+<h4>Limite temporelle (L. 145-16-2)</h4>La garantie ne peut être invoquée que pendant <b>3 ans</b> à compter de la <b>cession du bail</b>.`},
+
+{id:"T8-17",theme:8,type:"regle",
+ recto:"<b>Droit de préférence du locataire</b> (L. 145-46-1) : sur quoi porte-t-il (murs ou fonds) ? Quelles exceptions ? Jurisprudence (local industriel, vente globale, SCI familiale) ?",
+ dos:`<h4>Principe (L. 145-46-1)</h4>Droit de <b>préférence légal</b> au profit du locataire lorsque le propriétaire <b>vend volontairement un local à usage commercial ou artisanal</b> : le locataire peut <b>acheter prioritairement les locaux</b> (le bailleur doit notifier une <b>offre de vente prioritaire</b>).
+<div class="warn">⚠️ Le droit de préférence porte sur les <b>murs</b> et <b>non sur le fonds de commerce</b>.</div>
+<h4>Exceptions</h4><ul>
+<li>Cession <b>globale d'un immeuble</b> comprenant des locaux commerciaux ;</li>
+<li>Cession unique de <b>plusieurs locaux</b> d'un ensemble commercial ;</li>
+<li>Cession au <b>conjoint</b> du bailleur, à ses <b>ascendants ou descendants</b>, ou à ceux de son conjoint ;</li>
+<li>Certaines hypothèses de locaux <b>industriels</b> ou à usage <b>exclusif de bureaux</b>.</li></ul>
+<div class="arr"><b>⚖️ Cass. civ. 3e, 29 juin 2023</b> — un local principalement affecté à une activité <b>industrielle</b>, avec prépondérance des installations techniques, est <b>exclu</b> du droit de préférence.</div>
+<div class="arr"><b>⚖️ Cass. civ. 3e, 19 juin 2025</b> — la <b>vente globale d'un immeuble</b> comprenant des locaux commerciaux peut échapper au droit de préférence, <b>même si l'immeuble ne comprend qu'un seul local commercial</b>.</div>
+<div class="arr"><b>⚖️ Cass. civ. 3e, 5 mars 2026</b> — la vente à une <b>SCI familiale</b> n'est pas une vente directe à un descendant du bailleur : la <b>personnalité morale</b> de la SCI est distincte de celle de ses associés.</div>`},
+
+{id:"T8-D1",theme:8,type:"date",ref:"Cass. civ. 3e, indexation : seule la stipulation à l'origine de la distorsion ponctuelle est réputée non écrite",y:2023,m:9,d:7},
+{id:"T8-D2",theme:8,type:"date",ref:"Cass. civ. 3e, augmentation forfaitaire automatique sans plafond = révision unilatérale contraire à l'ordre public",y:2026,m:9,d:3},
+{id:"T8-D3",theme:8,type:"date",ref:"Cass. civ. 3e, local industriel (prépondérance des installations techniques) exclu du droit de préférence",y:2023,m:6,d:29},
+{id:"T8-D4",theme:8,type:"date",ref:"Cass. civ. 3e, vente globale d'un immeuble échappant au droit de préférence même avec un seul local commercial",y:2025,m:6,d:19},
+{id:"T8-D5",theme:8,type:"date",ref:"Cass. civ. 3e, vente à une SCI familiale ≠ vente directe à un descendant (personnalité morale distincte)",y:2026,m:3,d:5}
+];
+
+const DIST = {0:2, 1:5, 2:10, 3:null};
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const THEME_RULES = {}, THEME_DATES = {};
+CARDS.forEach(c=>{
+  if(c.type==="regle"){(THEME_RULES[c.theme]=THEME_RULES[c.theme]||[]).push(c.id);}
+  else{(THEME_DATES[c.theme]=THEME_DATES[c.theme]||[]).push(c.id);}
+});
+let S = load();
+function load(){ try{return JSON.parse(localStorage.getItem("droitcom-flashcards"))||{}}catch(e){return {}} }
+function save(){ try{localStorage.setItem("droitcom-flashcards", JSON.stringify(S));}catch(e){} }
+function fmtDate(c){ return c.d+" "+MOIS[c.m-1]+" "+c.y; }
+function isValidated(id){ return !!(S.validated && S.validated[id]); }
+
+let session = null;
+
+function themeProgress(t){
+  const rules=THEME_RULES[t.id]||[], dates=THEME_DATES[t.id]||[];
+  const rv=rules.filter(isValidated).length, dv=dates.filter(isValidated).length;
+  const tot=rules.length+dates.length, done=rv+dv;
+  return {rv,rt:rules.length,dv,dt:dates.length,done,tot,pct:tot?Math.round(done/tot*100):0};
+}
+function renderHome(){
+  const list=document.getElementById("themeList"); list.innerHTML="";
+  let gDone=0,gTot=0;
+  THEMES.forEach(t=>{
+    const p=themeProgress(t); gDone+=p.done; gTot+=p.tot;
+    const datesLocked = p.rv < p.rt;
+    const div=document.createElement("div"); div.className="theme"; div.onclick=()=>startTheme(t.id);
+    div.innerHTML='<div class="num">'+t.id+'</div>'+
+      '<div class="info"><h3>'+t.title+'</h3><div class="sub">'+t.sub+'</div>'+
+      '<div class="mini"><i style="width:'+p.pct+'%"></i></div></div>'+
+      '<div class="stat"><b>'+p.done+'/'+p.tot+'</b><span class="d">📄 '+p.rv+'/'+p.rt+' règles · '+(datesLocked?"🔒 dates":"📅 "+p.dv+"/"+p.dt+" dates")+'</span></div>';
+    list.appendChild(div);
+  });
+  const pct=gTot?Math.round(gDone/gTot*100):0;
+  document.getElementById("globalPct").textContent=pct+" %";
+  document.getElementById("globalBar").style.width=pct+"%";
+}
+function goHome(){ showScreen("home"); renderHome(); }
+
+function newSession(themeIds){
+  session={themes:themeIds,ti:0,queue:[],done:[],phase:"regle",finalPass:false,index:0,total:0,themeId:null};
+  loadThemeQueue(); showScreen("session");
+  nextCard();
+}
+function startTheme(id){ newSession([id]); }
+function startAll(){ newSession(THEMES.map(t=>t.id)); }
+function loadThemeQueue(){
+  const tid=session.themes[session.ti]; session.themeId=tid;
+  session.phase="regle"; session.finalPass=false; session.done=[]; session.index=0;
+  session.queue=(THEME_RULES[tid]||[]).filter(id=>!isValidated(id)).slice();
+  session.total=session.queue.length;
+}
+function loadDateQueue(){
+  session.phase="date"; session.finalPass=false; session.done=[]; session.index=0;
+  session.queue=(THEME_DATES[session.themeId]||[]).filter(id=>!isValidated(id)).slice();
+  session.total=session.queue.length;
+}
+function banner(){
+  const el=document.getElementById("sessionBanner");
+  if(session.finalPass){ el.innerHTML='<div class="banner">🔁 <b>Dernière passe</b> : revois les cartes validées pour confirmer le thème.</div>'; }
+  else if(session.phase==="date"){ el.innerHTML='<div class="banner gold">📅 <b>Phase des dates d\'arrêts</b> — règles du thème apprises ! Évalue ta précision : <b>oublié / année / année + mois / complet</b>.</div>'; }
+  else el.innerHTML="";
+}
+function nextCard(){
+  if(session.queue.length===0){
+    if(session.done.length>0){
+      session.queue=session.done; session.done=[]; session.finalPass=true; session.total=session.queue.length; session.index=0;
+      banner(); return nextCard();
+    }
+    if(session.phase==="regle"){
+      const dates=THEME_DATES[session.themeId]||[];
+      if(dates.filter(id=>!isValidated(id)).length>0){ loadDateQueue(); return nextCard(); }
+      return themeComplete();
+    }
+    return themeComplete();
+  }
+  banner();
+  const id=session.queue[0]; const c=CARDS.find(x=>x.id===id);
+  session.index++; renderCard(c);
+}
+function renderCard(c){
+  document.getElementById("cardBadge").textContent = c.type==="date" ? "📅 Date d'arrêt — Thème "+c.theme : "⚖️ Règle — Thème "+c.theme;
+  document.getElementById("cardBadge").className = "badge"+(c.type==="date"?" date":"");
+  const totRemaining = session.queue.length + session.done.length;
+  document.getElementById("cardCount").textContent = "Restantes : "+totRemaining;
+  const body=document.getElementById("cardBody"), foot=document.getElementById("cardFoot");
+  if(c.type==="date"){
+    body.innerHTML='<div class="q-label">Quelle est la date de cet arrêt ?</div><div class="recto">📅 <b>Arrêt :</b> '+c.ref+'</div>';
+  } else {
+    body.innerHTML='<div class="q-label">Question</div><div class="recto">'+c.recto+'</div>';
+  }
+  foot.innerHTML='<span class="kbd"><kbd>Espace</kbd> retourner la carte</span>'+
+    '<button class="btn" onclick="flip(\''+c.id+'\')">Voir la réponse ↩</button>';
+}
+function flip(id){
+  const c=CARDS.find(x=>x.id===id); const body=document.getElementById("cardBody"), foot=document.getElementById("cardFoot");
+  if(c.type==="date"){
+    body.innerHTML+='<div style="margin-top:18px;border-top:1px dashed var(--line);padding-top:16px">'+
+      '<div class="q-label">Réponse</div><div class="dos">'+
+      '<span style="font-size:1.4rem;color:var(--gold);font-weight:700">'+fmtDate(c)+'</span><br>'+
+      '<span class="art">'+c.ref+'</span></div></div>';
+    foot.innerHTML='<span class="kbd"><kbd>0</kbd>–<kbd>3</kbd> niveau</span><div class="grades">'+
+      '<button class="grade g0" onclick="grade(\''+c.id+'\',0)">Oublié</button>'+
+      '<button class="grade g1" onclick="grade(\''+c.id+'\',1)">Année</button>'+
+      '<button class="grade g2" onclick="grade(\''+c.id+'\',2)">Année + mois</button>'+
+      '<button class="grade g3" onclick="grade(\''+c.id+'\',3)">Complet ✓</button></div>';
+  } else {
+    body.innerHTML+='<div style="margin-top:18px;border-top:1px dashed var(--line);padding-top:16px">'+
+      '<div class="q-label">Réponse — règle de droit · principes · article</div><div class="dos">'+c.dos+'</div></div>';
+    foot.innerHTML='<span class="kbd"><kbd>0</kbd>–<kbd>3</kbd> niveau</span><div class="grades">'+
+      '<button class="grade g0" onclick="grade(\''+c.id+'\',0)">0 · Oublié</button>'+
+      '<button class="grade g1" onclick="grade(\''+c.id+'\',1)">1 · À moitié</button>'+
+      '<button class="grade g2" onclick="grade(\''+c.id+'\',2)">2 · Su (hésitations)</button>'+
+      '<button class="grade g3" onclick="grade(\''+c.id+'\',3)">3 · Parfait ✓</button></div>';
+  }
+}
+function grade(id,level){
+  S.best=S.best||{}; S.best[id]=Math.max(S.best[id]||0,level);
+  session.queue.shift();
+  if(DIST[level]===null){
+    if(session.finalPass){ S.validated=S.validated||{}; S.validated[id]=true; toast("✅ Carte validée !"); }
+    else { session.done.push(id); }
+  } else {
+    const pos=Math.min(DIST[level],session.queue.length);
+    session.queue.splice(pos,0,id);
+    const msg={0:"❌ Reviendra dans 2 questions",1:"🟠 Reviendra dans 5 questions",2:"🔵 Reviendra dans 10 questions"};
+    toast(msg[level]);
+  }
+  save(); nextCard();
+}
+function themeComplete(){
+  showScreen("themeDone");
+  const t=THEMES.find(x=>x.id===session.themeId); const p=themeProgress(t);
+  document.getElementById("themeDoneBody").innerHTML=
+    '<div class="emoji">🎓</div><h2>Thème '+session.themeId+' terminé !</h2>'+
+    '<p>'+t.title+' — '+p.done+'/'+p.tot+' cartes validées</p>';
+}
+function showScreen(s){
+  ["home","session","themeDone"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==s));
+}
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._to); t._to=setTimeout(()=>t.classList.remove("show"),1600); }
+function resetProgress(){ if(confirm("Effacer toute la progression ?")){ S={}; save(); renderHome(); toast("Progression réinitialisée"); } }
+
+function showModal(k){
+  document.getElementById("modalBg").classList.remove("hidden");
+  document.getElementById("modalContent").innerHTML= k==="help" ? `
+    <h3>❓ Mode d'emploi</h3>
+    <ul>
+      <li><b>1.</b> Lis la question (recto = notion / situation de cas pratique), réponds à voix haute.</li>
+      <li><b>2.</b> Clique sur <b>Voir la réponse</b> (ou <kbd>Espace</kbd>) : le dos affiche la règle de droit, les principes à appliquer et l'article.</li>
+      <li><b>3.</b> Évalue-toi honnêtement : <kbd>0</kbd> oublié (revient dans 2), <kbd>1</kbd> à moitié (dans 5), <kbd>2</kbd> su avec hésitations (dans 10), <kbd>3</kbd> parfait (dernière passe puis validée).</li>
+      <li><b>4.</b> Quand toutes les règles d'un thème sont validées, les <b>dates d'arrêts</b> se débloquent 🔓 : évalue ta précision — oublié / année / année + mois / complet.</li>
+    </ul>
+    <p style="margin-top:8px">Ta progression est sauvegardée automatiquement dans ton navigateur.</p>
+    <button class="btn close" onclick="hideModal()">Compris !</button>` : "";
+}
+function hideModal(){ document.getElementById("modalBg").classList.add("hidden"); }
+
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("modalBg").classList.contains("hidden")){ if(e.key==="Escape")hideModal(); return; }
+  if(!document.getElementById("home").classList.contains("hidden")) return;
+  if(document.getElementById("session").classList.contains("hidden")) return;
+  if(e.code==="Space"){ e.preventDefault(); const btn=document.querySelector("#cardFoot .btn"); if(btn) btn.click(); return; }
+  if(["0","1","2","3"].includes(e.key)){ const g=document.querySelector("#cardFoot .grade.g"+e.key); if(g) g.click(); }
+});
+
+renderHome();
+
+</script>
+</body>
+</html>
